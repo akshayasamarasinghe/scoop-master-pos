@@ -14,17 +14,18 @@ class LoginInterface:
     def setup_ui(self):
         self.root.minsize(800, 600)
 
-        main_frame = tk.Frame(self.root, bg='#f0f8ff', padx=50, pady=50)
+        # Light purple background
+        main_frame = tk.Frame(self.root, bg='#f3e6f9', padx=50, pady=50)
         main_frame.pack(fill=tk.BOTH, expand=True)
 
         title_label = tk.Label(main_frame, text="ScoopMaster POS",
                               font=('Segoe UI', 32, 'bold'),
-                              fg='#2c3e50', bg='#f0f8ff')
+                              fg='#4a235a', bg='#f3e6f9')
         title_label.pack(pady=(0, 20))
 
         subtitle_label = tk.Label(main_frame, text="Frosty Bites Ice Cream Shop",
                                  font=('Segoe UI', 18),
-                                 fg='#7f8c8d', bg='#f0f8ff')
+                                 fg='#7d3c98', bg='#f3e6f9')
         subtitle_label.pack(pady=(0, 50))
 
         login_frame = tk.Frame(main_frame, bg='#ffffff', relief=tk.RAISED, borderwidth=2)
@@ -32,14 +33,14 @@ class LoginInterface:
 
         login_title = tk.Label(login_frame, text="Select Cashier & Enter PIN",
                               font=('Segoe UI', 20, 'bold'),
-                              fg='#2c3e50', bg='#ffffff')
+                              fg='#4a235a', bg='#ffffff')
         login_title.pack(pady=(30, 20))
 
         cashier_frame = tk.Frame(login_frame, bg='#ffffff')
         cashier_frame.pack(pady=15)
 
         tk.Label(cashier_frame, text="Cashier:", font=('Segoe UI', 14, 'bold'),
-                bg='#ffffff').pack(side=tk.LEFT, padx=(0, 15))
+                bg='#ffffff', fg='#6c3483').pack(side=tk.LEFT, padx=(0, 15))
 
         self.cashier_var = tk.StringVar()
         cashiers = self.db_manager.get_cashiers()
@@ -54,7 +55,7 @@ class LoginInterface:
         pin_frame.pack(pady=20)
 
         tk.Label(pin_frame, text="PIN:", font=('Segoe UI', 14, 'bold'),
-                bg='#ffffff').pack(side=tk.LEFT, padx=(0, 15))
+                bg='#ffffff', fg='#6c3483').pack(side=tk.LEFT, padx=(0, 15))
 
         self.pin_var = tk.StringVar()
         pin_entry = tk.Entry(pin_frame, textvariable=self.pin_var,
@@ -67,7 +68,7 @@ class LoginInterface:
 
         login_btn = tk.Button(button_frame, text="Login as Cashier",
                              font=('Segoe UI', 14, 'bold'),
-                             bg='#3498db', fg='white',
+                             bg='#a569bd', fg='white',
                              width=18, height=3,
                              relief=tk.RAISED, borderwidth=3,
                              cursor='hand2',
@@ -76,14 +77,14 @@ class LoginInterface:
 
         owner_btn = tk.Button(button_frame, text="Owner Login",
                              font=('Segoe UI', 14, 'bold'),
-                             bg='#e74c3c', fg='white',
+                             bg='#884ea0', fg='white',
                              width=15, height=3,
                              relief=tk.RAISED, borderwidth=3,
                              cursor='hand2',
                              command=self.owner_login)
         owner_btn.pack(side=tk.LEFT, padx=15)
 
-
+        # Pressing Enter triggers cashier login
         pin_entry.bind('<Return>', lambda event: self.cashier_login())
 
     def cashier_login(self):
